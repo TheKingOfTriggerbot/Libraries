@@ -5,22 +5,22 @@ local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
 
-local Cobra = {
+local W3 = {
 	Animations = true,
 }
 
 local Fonts = {}
 
-function Cobra:SetFont(family)
+function W3:SetFont(family)
 	Fonts.Regular = Font.new(family, Enum.FontWeight.Regular)
 	Fonts.Medium = Font.new(family, Enum.FontWeight.Medium)
 	Fonts.SemiBold = Font.new(family, Enum.FontWeight.SemiBold)
 end
 
-Cobra:SetFont("rbxassetid://12187365364")
+W3:SetFont("rbxassetid://12187365364")
 
 local Theme = {
-	Accent = Color3.fromRGB(245, 158, 11),
+	Accent = Color3.fromRGB(90, 175, 250),
 	Sidebar = Color3.fromRGB(12, 10, 8),
 	Background = Color3.fromRGB(16, 14, 12),
 	Selection = Color3.fromRGB(18, 16, 14),
@@ -40,7 +40,6 @@ local Theme = {
 	TextSecondary = Color3.fromRGB(180, 177, 172),
 	TextDim = Color3.fromRGB(126, 122, 118),
 	TextMuted = Color3.fromRGB(86, 82, 78),
-	Contrast = Color3.fromRGB(28, 19, 9),
 	Success = Color3.fromRGB(74, 222, 128),
 	Danger = Color3.fromRGB(240, 110, 105),
 	CheckerLight = Color3.fromRGB(160, 160, 160),
@@ -48,54 +47,18 @@ local Theme = {
 }
 
 local Accents = {
+	Color3.fromRGB(90, 175, 250),
+	Color3.fromRGB(167, 139, 250),
 	Color3.fromRGB(245, 158, 11),
-	Color3.fromRGB(249, 115, 22),
 	Color3.fromRGB(239, 68, 68),
-	Color3.fromRGB(234, 179, 8),
 	Color3.fromRGB(132, 204, 22),
 	Color3.fromRGB(214, 212, 208),
 }
 
-Cobra.Theme = Theme
-Cobra.Accents = Accents
+W3.Theme = Theme
+W3.Accents = Accents
 
 local Icons = {
-	Flame = {
-		"000002300000",
-		"000006600000",
-		"000029920000",
-		"000069960000",
-		"000289992000",
-		"000699996000",
-		"002999999200",
-		"006999999600",
-		"039999999930",
-		"089999999980",
-		"399999999993",
-		"399940049993",
-		"399700007993",
-		"099700007992",
-		"079930029970",
-		"028996699820",
-		"002799997200",
-		"000023420000",
-	},
-	FlameSmall = {
-		"0000220000",
-		"0000660000",
-		"0002992000",
-		"0006996000",
-		"0029999200",
-		"0069999600",
-		"0399999930",
-		"0899999980",
-		"3999559992",
-		"2994004992",
-		"0993003990",
-		"0597006950",
-		"0069999600",
-		"0003553000",
-	},
 	Save = {
 		"3999999994000",
 		"9659222359400",
@@ -235,6 +198,84 @@ for index, line in ipairs(Icons.Refresh) do
 	Icons.Reset[index] = string.reverse(line)
 end
 
+local Logos = {
+	Large = {
+		Palette = {
+			"2A292EFF", "E3E1E2FF", "A19A9BFF", "5E5B5FFF", "21202455", "26252AAA", "68AAE4FF", "5D5F65AA",
+			"C5B7B6FF", "4F7296FF", "6689ADFF", "966569FF", "3B3B41FF", "56373AFF", "848285AA", "31374155",
+			"533E42FF", "504D4F55", "BDBCC0FF", "91CAFAFF", "C8C0BDFF", "3C536AFF", "487193AA", "7AC3FFFF",
+			"807F82AA", "807F82FF", "CBBEC0FF",
+		},
+		Rows = {
+			".............EFAAFEEFFE...........",
+			"...........EAAAAAAAAAAAFE.........",
+			"..........EAAAAAAAAAAAAAAAF.......",
+			"..........AAAAAAAAAAAAAAAAAE......",
+			".........FAAAAAAAAAAAAAAAAAA......",
+			"........FMAAAAAAAAAAAAAAAAAAF.....",
+			".......FDAAAADAAAAAAAAAAAMAADE....",
+			"......EFAAAAMAAAAAAAAAAADDAAMQE...",
+			".......FAAAAAAAAAAAAMDAAAAAAADA...",
+			"......EAAAAAAAACBBBBBBDAAAAAAAFE..",
+			"......FAAAAAAADBBBBBBBCAAAAAAAF...",
+			"......FAAAAAAAZBBBBBBBCAAAAAAAA...",
+			"......AAAAAADDBBBBBBBBBAAAAAAAAE..",
+			"......FAAAAADDCCBBBBBCCDAAAAAAAE..",
+			"......EAAAAAAAAACBBBDAAADAAAAAFE..",
+			"......FAAAAADDCCBBBBCCDAAAAAAAE...",
+			".....EFAAAADBCCBaCIIBBCCCAAAAAE...",
+			"......EAACBBLCCBCLLCBBDCDAAAAAF...",
+			"...EP.CCABBBDDDIBCCBBLNLAAMDVAFE..",
+			"..CBCEBBDCBBAAAQLBBCLNNAADTTGGW...",
+			"..CBBDBBBBBBAAADCCCCCAAAAJGJGGGH..",
+			"..ESBBBBBBBBAAADBICBCAAAAADDJGXJ..",
+			"...HBBBCCBBBDAAAUIIIDAAAACKGGGJP..",
+			"...ECBBCDBBBDAAACBUBDAAADCDKGGJ...",
+			"....HCBCDDSCAAADCBBBDAAAKGJDGGKE..",
+			"...ECBCCBDDCCADCCICICAADKGGGGCBC..",
+			"...EBBBBBCCCDAAADCCDDAADDJKKCBBC..",
+			"....CBBBBCDAAAAAADDAAAAAADDBBBBY..",
+			".....OCCCDAAAAAAAAAAAAAAAADBBBC...",
+			".......ERAAAAAAAAAAAAAAAAAAHOH....",
+			".........FAAAAAAAAAAAAAAAAAE......",
+			".........EAAAADDCDAAAADCCCDE......",
+			"..........FAADBBBCHAADBBBBC.......",
+			"...........HDCCOHR.EFHCCDHE.......",
+		},
+	},
+	Small = {
+		Palette = {
+			"2B2A2FFF", "E1DFE0FF", "A39FA1FF", "585559FF", "26262A55", "27252BAA", "949396AA", "689FD1FF",
+			"8E7577FF", "C8B8B8FF", "638FBAFF", "697A8EFF", "373940FF", "64626555", "76777DAA", "85828655",
+			"16304B55", "3D3C41AA", "3C566F55",
+		},
+		Rows = {
+			".......FAAFFFE......",
+			"......FAAAAAAAAF....",
+			".....EAAAAAAAAAAE...",
+			"....EAAAAAAAAAAAA...",
+			"....FAAMAAAAAADAAR..",
+			"....AAAAACCCADAAAAE.",
+			"...EAAAADBBBBDAAAAE.",
+			"...FAAADCBBBBCAAAAE.",
+			"...EAAAAACBBDADAAAE.",
+			"...EAADCCBJJBDDAAA..",
+			"...NACBDCBIJBIDAMA..",
+			".GCGBCBAAIJCDAAKHHS.",
+			".GBBBBBAACJCDAALLAA.",
+			"..CBCBBDAIBCAADCHHQ.",
+			"..OBCICDACBJAAKKKHO.",
+			"..GBBCCDADCIAADHCBC.",
+			"..PBBCAAAAAAAAADBBP.",
+			"....AFAAAAAAAAAAGN..",
+			".....EAADCDAALCD....",
+			"......FDCAGFDCCG....",
+		},
+	},
+}
+
+local Characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+
 local KeyNames = {
 	LeftShift = "LShift",
 	RightShift = "RShift",
@@ -309,7 +350,7 @@ local function tween(instance, properties, duration, style)
 		previous:Cancel()
 		Running[instance] = nil
 	end
-	if not Cobra.Animations or duration == 0 then
+	if not W3.Animations or duration == 0 then
 		for property, value in pairs(properties) do
 			instance[property] = value
 		end
@@ -411,6 +452,15 @@ local function contains(gui, point)
 	return point.X >= position.X and point.Y >= position.Y and point.X <= position.X + size.X and point.Y <= position.Y + size.Y
 end
 
+local function hit(list, point)
+	for _, gui in ipairs(list) do
+		if gui.Visible and gui.Parent.Visible and contains(gui, point) then
+			return true
+		end
+	end
+	return false
+end
+
 local function pointer(input)
 	if input and input.UserInputType == Enum.UserInputType.Touch then
 		return Vector2.new(input.Position.X, input.Position.Y) + GuiService:GetGuiInset()
@@ -498,6 +548,10 @@ end
 
 local function isMovement(input)
 	return input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch
+end
+
+local function ink(theme)
+	return theme.Accent:Lerp(theme.Sidebar, 0.85)
 end
 
 local function copy(value)
@@ -605,6 +659,56 @@ function Icon:SetOpacity(opacity, duration)
 	for _, pixel in ipairs(self.Pixels) do
 		tween(pixel.Frame, { BackgroundTransparency = 1 - pixel.Level * opacity }, duration or 0.15)
 	end
+end
+
+local function logo(data, properties)
+	local size = #data.Rows
+	local holder = create("Frame", {
+		Name = "Logo",
+		BackgroundTransparency = 1,
+		Position = properties.Position or UDim2.fromOffset(0, 0),
+		Size = UDim2.fromOffset(size, size),
+		LayoutOrder = properties.LayoutOrder or 0,
+		Parent = properties.Parent,
+	})
+	if properties.Image then
+		create("ImageLabel", {
+			BackgroundTransparency = 1,
+			Image = properties.Image,
+			Size = UDim2.fromScale(1, 1),
+			Parent = holder,
+		})
+		return holder
+	end
+	local swatches = {}
+	for index, entry in ipairs(data.Palette) do
+		swatches[string.sub(Characters, index, index)] = {
+			Color = Color3.fromRGB(tonumber(string.sub(entry, 1, 2), 16), tonumber(string.sub(entry, 3, 4), 16), tonumber(string.sub(entry, 5, 6), 16)),
+			Transparency = 1 - tonumber(string.sub(entry, 7, 8), 16) / 255,
+		}
+	end
+	for row, line in ipairs(data.Rows) do
+		local column = 1
+		while column <= #line do
+			local character = string.sub(line, column, column)
+			local length = 1
+			while string.sub(line, column + length, column + length) == character do
+				length = length + 1
+			end
+			local swatch = swatches[character]
+			if swatch then
+				create("Frame", {
+					BackgroundColor3 = swatch.Color,
+					BackgroundTransparency = swatch.Transparency,
+					Position = UDim2.fromOffset(column - 1, row - 1),
+					Size = UDim2.fromOffset(length, 1),
+					Parent = holder,
+				})
+			end
+			column = column + length
+		end
+	end
+	return holder
 end
 
 local Window = {}
@@ -741,14 +845,24 @@ end
 function Window:Build(options)
 	local theme = self.Theme
 	local player = Players.LocalPlayer
+	local parent = options.Parent or (player and player:WaitForChild("PlayerGui"))
+	local previous = parent and parent:FindFirstChild("W3")
+	local signal = previous and previous:FindFirstChild("Unload")
+	if signal then
+		signal:Fire()
+	end
 	self.Gui = create("ScreenGui", {
-		Name = "Cobra",
+		Name = "W3",
 		ResetOnSpawn = false,
 		IgnoreGuiInset = true,
 		ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
 		DisplayOrder = options.DisplayOrder or 100,
-		Parent = options.Parent or (player and player:WaitForChild("PlayerGui")),
+		Parent = parent,
 	})
+	local unload = create("BindableEvent", { Name = "Unload", Parent = self.Gui })
+	self:Connect(unload.Event, function()
+		self:Unload()
+	end)
 	self.Root = create("Frame", {
 		Name = "Root",
 		BackgroundTransparency = 1,
@@ -794,7 +908,8 @@ function Window:Build(options)
 		Parent = self.Root,
 	})
 	table.insert(self.DragRegions, {
-		Handle = self.DragArea,
+		Handles = { self.DragArea, self.Sidebar },
+		Exclude = self.Controls,
 		Target = self.Holder,
 		Enabled = function()
 			return self.Opened
@@ -811,6 +926,7 @@ function Window:BuildSidebar(main, options)
 		Parent = main,
 	})
 	corner(sidebar, 4)
+	self.Sidebar = sidebar
 	create("Frame", {
 		Name = "Fill",
 		AnchorPoint = Vector2.new(1, 0),
@@ -826,30 +942,15 @@ function Window:BuildSidebar(main, options)
 		Size = UDim2.new(0, 1, 1, 0),
 		Parent = sidebar,
 	})
-	if options.Logo then
-		create("ImageLabel", {
-			Name = "Logo",
-			BackgroundTransparency = 1,
-			Image = options.Logo,
-			AnchorPoint = Vector2.new(0.5, 0.5),
-			Position = UDim2.fromOffset(24, 27),
-			Size = UDim2.fromOffset(16, 16),
-			Parent = sidebar,
-		})
-	else
-		local logo = icon("Flame", { Color = theme.Accent, Position = UDim2.fromOffset(24, 27), Parent = sidebar })
-		self:Paint(function(palette)
-			logo:SetColor(palette.Accent, 0)
-		end)
-	end
+	logo(Logos.Large, { Image = options.Logo, Position = UDim2.fromOffset(12, 11), Parent = sidebar })
 	label({
 		Name = "Title",
 		Text = self.Title,
 		FontFace = Fonts.SemiBold,
 		TextSize = 13,
 		TextColor3 = theme.Text,
-		Position = UDim2.fromOffset(39, 19),
-		Size = UDim2.new(1, -45, 0, 16),
+		Position = UDim2.fromOffset(54, 20),
+		Size = UDim2.new(1, -60, 0, 16),
 		Parent = sidebar,
 	})
 	self.Selection = create("Frame", {
@@ -966,7 +1067,7 @@ function Window:BuildContent(main)
 	save.MouseButton1Click:Connect(function()
 		self:QuickSave()
 	end)
-	table.insert(self.HeaderControls, save)
+	table.insert(self.Controls, save)
 	self.Body = create("Frame", {
 		Name = "Body",
 		BackgroundTransparency = 1,
@@ -1020,10 +1121,7 @@ function Window:BuildWatermark()
 	local holder, card = self:Floating("Watermark", UDim2.new(1, -17, 0, 17), Vector2.new(1, 0))
 	padding(card, 0, 10, 0, 11)
 	list(card, 9, true)
-	local flame = icon("FlameSmall", { Color = theme.Accent, LayoutOrder = 1, Parent = card })
-	self:Paint(function(palette)
-		flame:SetColor(palette.Accent, 0)
-	end)
+	logo(Logos.Small, { Image = self.LogoImage, LayoutOrder = 1, Parent = card })
 	local function text(value, order, color, font)
 		return label({
 			Text = value,
@@ -1062,7 +1160,7 @@ function Window:BuildWatermark()
 	end)
 	self.Watermark = holder
 	table.insert(self.DragRegions, {
-		Handle = card,
+		Handles = { card },
 		Target = holder,
 		Enabled = function()
 			return holder.Visible
@@ -1109,7 +1207,7 @@ function Window:BuildKeybindList()
 	list(self.KeybindRows, 0)
 	self.KeybindList = holder
 	table.insert(self.DragRegions, {
-		Handle = header,
+		Handles = { card },
 		Target = holder,
 		Enabled = function()
 			return holder.Visible
@@ -1327,13 +1425,12 @@ function Window:PointerDown(input)
 			return
 		end
 	end
-	for _, control in ipairs(self.HeaderControls) do
-		if control.Visible and control.Parent.Visible and contains(control, point) then
-			return
-		end
-	end
-	for _, region in ipairs(self.DragRegions) do
-		if region.Enabled() and contains(region.Handle, point) then
+	for index = #self.DragRegions, 1, -1 do
+		local region = self.DragRegions[index]
+		if region.Enabled() and hit(region.Handles, point) then
+			if region.Exclude and hit(region.Exclude, point) then
+				return
+			end
 			self:ClosePopups(0)
 			self.Dragging = { Target = region.Target, Start = point, Origin = region.Target.Position }
 			return
@@ -1655,6 +1752,7 @@ function Window:AddPage(options)
 		LayoutOrder = page.Index,
 	})
 	padding(page.Button, 0, 0, 0, 18)
+	table.insert(self.Controls, page.Button)
 	page.TabBar = create("Frame", {
 		Name = page.Name,
 		BackgroundTransparency = 1,
@@ -1725,7 +1823,15 @@ function Window:BuildTabBody(tab)
 		Visible = false,
 		Parent = self.Body,
 	})
-	padding(scroll, 18, 16, 18, 15)
+	local canvas = create("Frame", {
+		Name = "Canvas",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(15, 18),
+		Size = UDim2.new(1, -31, 0, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		Parent = scroll,
+	})
+	padding(canvas, 0, 0, 18, 0)
 	local function column(side)
 		local frame = create("Frame", {
 			Name = side == 0 and "Left" or "Right",
@@ -1734,7 +1840,7 @@ function Window:BuildTabBody(tab)
 			Position = UDim2.fromScale(side, 0),
 			Size = UDim2.new(0.5, -7, 0, 0),
 			AutomaticSize = Enum.AutomaticSize.Y,
-			Parent = scroll,
+			Parent = canvas,
 		})
 		list(frame, 20)
 		return frame
@@ -1802,7 +1908,7 @@ function Page:CreateTab(name, hidden)
 		tab.Button.MouseButton1Click:Connect(function()
 			self:SelectTab(tab)
 		end)
-		table.insert(window.HeaderControls, tab.Button)
+		table.insert(window.Controls, tab.Button)
 		table.insert(self.Tabs, tab)
 		if window.ActivePage == self then
 			self.TabBar.Visible = true
@@ -2008,7 +2114,7 @@ function Section:Boolean(options, style)
 		})
 		corner(element.Inner, 2)
 		element.Check = icon("Check", {
-			Color = theme.Contrast,
+			Color = ink(theme),
 			AnchorPoint = Vector2.new(0, 0),
 			Position = UDim2.fromOffset(3, 5),
 			ZIndex = 2,
@@ -2042,7 +2148,10 @@ function Section:Boolean(options, style)
 		element:Set(not element.Value)
 	end)
 	self:Register(element, options, true)
-	window:Paint(function()
+	window:Paint(function(palette)
+		if element.Check then
+			element.Check:SetColor(ink(palette), 0)
+		end
 		element:Refresh(true)
 	end)
 	if options.Color then
@@ -2997,7 +3106,7 @@ function Button:Refresh(instant)
 	local duration = instant and 0 or 0.15
 	local background, foreground, hover = theme.Element, theme.TextSecondary, theme.ElementHover
 	if self.Style == "Primary" then
-		background, foreground, hover = theme.Accent, theme.Contrast, theme.Accent:Lerp(Color3.new(1, 1, 1), 0.12)
+		background, foreground, hover = theme.Accent, ink(theme), theme.Accent:Lerp(Color3.new(1, 1, 1), 0.12)
 	elseif self.Style == "Danger" then
 		foreground = theme.Danger
 	end
@@ -3397,7 +3506,7 @@ function Window:AddSettingsPage(options)
 	local interface = page:AddSection({ Name = "Interface" })
 	interface:AddKeybind({
 		Name = "Menu key",
-		Flag = "Cobra/MenuKey",
+		Flag = "W3/MenuKey",
 		Default = self.MenuKey,
 		Changed = function(key)
 			self.MenuKey = key
@@ -3405,7 +3514,7 @@ function Window:AddSettingsPage(options)
 	})
 	interface:AddDropdown({
 		Name = "UI scale",
-		Flag = "Cobra/Scale",
+		Flag = "W3/Scale",
 		Options = { "80%", "90%", "100%", "110%", "125%", "150%" },
 		Default = "100%",
 		Callback = function(value)
@@ -3414,15 +3523,15 @@ function Window:AddSettingsPage(options)
 	})
 	interface:AddToggle({
 		Name = "Animations",
-		Flag = "Cobra/Animations",
-		Default = Cobra.Animations,
+		Flag = "W3/Animations",
+		Default = W3.Animations,
 		Callback = function(value)
-			Cobra.Animations = value
+			W3.Animations = value
 		end,
 	})
 	interface:AddToggle({
 		Name = "Watermark",
-		Flag = "Cobra/Watermark",
+		Flag = "W3/Watermark",
 		Default = self.Watermark.Visible,
 		Callback = function(value)
 			self.Watermark.Visible = value
@@ -3430,7 +3539,7 @@ function Window:AddSettingsPage(options)
 	})
 	interface:AddToggle({
 		Name = "Keybind list",
-		Flag = "Cobra/KeybindList",
+		Flag = "W3/KeybindList",
 		Default = self.KeybindList.Visible,
 		Callback = function(value)
 			self.KeybindList.Visible = value
@@ -3438,7 +3547,7 @@ function Window:AddSettingsPage(options)
 	})
 	interface:AddToggle({
 		Name = "Notifications",
-		Flag = "Cobra/Notifications",
+		Flag = "W3/Notifications",
 		Default = self.NotificationsEnabled,
 		Callback = function(value)
 			self.NotificationsEnabled = value
@@ -3448,7 +3557,7 @@ function Window:AddSettingsPage(options)
 	local swatches
 	local picker = accent:AddColorPicker({
 		Name = "Accent color",
-		Flag = "Cobra/Accent",
+		Flag = "W3/Accent",
 		Default = self.Theme.Accent,
 		Callback = function(color)
 			self:SetAccent(color)
@@ -3474,10 +3583,10 @@ function Window:AddSettingsPage(options)
 	return page
 end
 
-function Cobra:CreateWindow(options)
+function W3:CreateWindow(options)
 	options = options or {}
 	if options.Font then
-		Cobra:SetFont(options.Font)
+		W3:SetFont(options.Font)
 	end
 	local theme = {}
 	for key, value in pairs(Theme) do
@@ -3491,9 +3600,10 @@ function Cobra:CreateWindow(options)
 	end
 	local player = Players.LocalPlayer
 	local window = setmetatable({
-		Title = options.Title or "Cobra",
+		Title = options.Title or "W-3",
 		User = options.User or (player and player.Name) or "user",
-		MenuKey = options.MenuKey or Enum.KeyCode.Insert,
+		MenuKey = options.MenuKey or Enum.KeyCode.RightControl,
+		LogoImage = options.Logo,
 		Theme = theme,
 		Storage = options.Storage or memoryStorage(),
 		Flags = {},
@@ -3503,7 +3613,7 @@ function Cobra:CreateWindow(options)
 		Painters = {},
 		Connections = {},
 		UnloadCallbacks = {},
-		HeaderControls = {},
+		Controls = {},
 		DragRegions = {},
 		Scale = 1,
 		Opened = true,
@@ -3517,4 +3627,4 @@ function Cobra:CreateWindow(options)
 	return window
 end
 
-return Cobra
+return W3
