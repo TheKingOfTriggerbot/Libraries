@@ -4,6 +4,10 @@ local UserInputService = game:GetService("UserInputService")
 local RunService = game:GetService("RunService")
 local HttpService = game:GetService("HttpService")
 local GuiService = game:GetService("GuiService")
+local TeleportService = game:GetService("TeleportService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local LocalizationService = game:GetService("LocalizationService")
+local Stats = game:GetService("Stats")
 
 local W3 = {
 	Animations = true,
@@ -190,6 +194,243 @@ local Icons = {
 		"3930393",
 		"0395920",
 		"0039300",
+	},
+	Home = {
+		"00000499400000",
+		"00005933950000",
+		"00068200287000",
+		"01781000018710",
+		"08710000001780",
+		"29000000000092",
+		"29001788710092",
+		"29004844840092",
+		"29005700750092",
+		"29005700750092",
+		"29005700750092",
+		"29326722762391",
+		"05999999999950",
+	},
+	Users = {
+		"00026630052000",
+		"00396595069300",
+		"00750029105700",
+		"00930009203900",
+		"00760048006700",
+		"00188893088200",
+		"00013410031000",
+		"00122221000100",
+		"06999999711960",
+		"58200001770285",
+		"74000000290047",
+		"83000000191038",
+		"52000000060025",
+	},
+	Wifi = {
+		"000000221000000",
+		"000379999973000",
+		"028852101258820",
+		"295000010001692",
+		"120047999740021",
+		"001785212587100",
+		"003610000016300",
+		"000003797300000",
+		"000029535920000",
+		"000001000100000",
+		"000000070000000",
+		"000000030000000",
+	},
+	Pulse = {
+		"00001600000000",
+		"00004920000000",
+		"00007950000000",
+		"00019580000000",
+		"00047192000000",
+		"01174075000111",
+		"59991048006999",
+		"01110019209411",
+		"00000007539000",
+		"00000004866000",
+		"00000001993000",
+		"00000000790000",
+		"00000000340000",
+	},
+	Globe = {
+		"000001353100000",
+		"000169999961000",
+		"002874959478200",
+		"018507606605810",
+		"067019202910760",
+		"192048000830291",
+		"391157111751192",
+		"599999999999995",
+		"391157111751192",
+		"192048000830291",
+		"067019202910760",
+		"018507606605810",
+		"002874959478200",
+		"000169999961000",
+		"000001252100000",
+	},
+	Server = {
+		"5999999999995",
+		"9000000000009",
+		"9080000000009",
+		"9000000000009",
+		"5999999999995",
+		"0000000000000",
+		"0000000000000",
+		"5999999999995",
+		"9000000000009",
+		"9080000000009",
+		"9000000000009",
+		"5999999999995",
+	},
+	Shuffle = {
+		"000000001300",
+		"000000001840",
+		"221000012485",
+		"679500697788",
+		"001814710581",
+		"000019202710",
+		"000065000000",
+		"000380002710",
+		"001832710581",
+		"679400697788",
+		"221000012485",
+		"000000001840",
+		"000000001300",
+	},
+	Copy = {
+		"488888882000",
+		"831111156000",
+		"910000001000",
+		"910157777762",
+		"910564444458",
+		"910630000019",
+		"910630000019",
+		"850630000019",
+		"261630000019",
+		"000630000019",
+		"000651111138",
+		"000288888883",
+	},
+	Clock = {
+		"00158985100",
+		"03841014830",
+		"18200800281",
+		"54000900045",
+		"81000900018",
+		"90000851009",
+		"81000158018",
+		"54000000055",
+		"18200000281",
+		"03841015820",
+		"00158985100",
+	},
+	ArrowUpRight = {
+		"899999999",
+		"355555799",
+		"000005979",
+		"000059559",
+		"000595059",
+		"005950059",
+		"059500059",
+		"595000059",
+		"850000038",
+	},
+	Chat = {
+		"000000000013331000000000",
+		"000000015899999851000000",
+		"000000499998889999500000",
+		"000006997410001379960000",
+		"000069940000000004996000",
+		"000499300000000000399400",
+		"001994000000000000049910",
+		"005970000000000000007950",
+		"008940000000000000004980",
+		"019910000000000000001991",
+		"029800000000000000000892",
+		"039800000000000000000893",
+		"029800000000000000000892",
+		"019910000000000000001991",
+		"008940000000000000004980",
+		"005970000000000000007950",
+		"005970000000000000049910",
+		"008940000000000000399400",
+		"029910000000000004996000",
+		"059701477410001489960000",
+		"089779999998889999400000",
+		"299999855899999851000000",
+		"399852000012221000000000",
+		"032000000000000000000000",
+	},
+	Scroll = {
+		"0254444444430000",
+		"2999888888896000",
+		"5709300000039000",
+		"5718400111029100",
+		"3999419999329100",
+		"0128402222029100",
+		"0008403444129100",
+		"0008418888229100",
+		"0008400000029100",
+		"0008400111139100",
+		"0008407999999960",
+		"0008429322223491",
+		"0007769444444680",
+		"0002788888888730",
+	},
+	Gamepad = {
+		"004899999998400",
+		"049422222224940",
+		"084022000000480",
+		"092177100026290",
+		"191799701512191",
+		"291055001500192",
+		"390011111000093",
+		"380038999830083",
+		"194495111594491",
+		"038840000048830",
+	},
+	Eye = {
+		"000036898630000",
+		"001796323697100",
+		"018710242017810",
+		"077004979400770",
+		"291008404800192",
+		"291008404800192",
+		"077004979400770",
+		"018710242017810",
+		"001796323697100",
+		"000026898620000",
+	},
+	Grid = {
+		"599950059995",
+		"900090090009",
+		"900090090009",
+		"900090090009",
+		"599950059995",
+		"000000000000",
+		"000000000000",
+		"599950059995",
+		"900090090009",
+		"900090090009",
+		"900090090009",
+		"599950059995",
+	},
+	Folder = {
+		"0011000000000",
+		"4999930000000",
+		"8311394333320",
+		"8200047777785",
+		"8200000000038",
+		"8200000000028",
+		"8200000000028",
+		"8200000000028",
+		"8200000000028",
+		"8200000000028",
+		"8411111111148",
+		"3899999999983",
 	},
 }
 
@@ -577,6 +818,62 @@ local function normalize(options, key)
 		return { [key or "Name"] = options }
 	end
 	return options or {}
+end
+
+local function centered(name, size)
+	local map = Icons[name]
+	return UDim2.fromOffset(math.floor((size - #map[1]) / 2), math.floor((size - #map) / 2))
+end
+
+local function clipboard(text)
+	local setter = setclipboard or toclipboard
+	if type(setter) ~= "function" then
+		return false
+	end
+	return (pcall(setter, text))
+end
+
+local function executor()
+	local identify = identifyexecutor or getexecutorname
+	if type(identify) ~= "function" then
+		return nil
+	end
+	local success, name = pcall(identify)
+	if success and type(name) == "string" and name ~= "" then
+		return name
+	end
+	return nil
+end
+
+local function stopwatch(seconds)
+	seconds = math.max(0, math.floor(seconds))
+	return string.format("%02d:%02d:%02d", math.floor(seconds / 3600), math.floor(seconds / 60) % 60, seconds % 60)
+end
+
+local function greeting()
+	local hour = tonumber(os.date("%H")) or 12
+	if hour >= 5 and hour < 12 then
+		return "Good morning"
+	elseif hour >= 12 and hour < 18 then
+		return "Good afternoon"
+	end
+	return "Good evening"
+end
+
+local function latency(player)
+	if player then
+		local success, value = pcall(player.GetNetworkPing, player)
+		if success and type(value) == "number" and value > 0 then
+			return math.floor(value * 1000 + 0.5)
+		end
+	end
+	local success, value = pcall(function()
+		return Stats.Network.ServerStatsItem["Data Ping"]:GetValue()
+	end)
+	if success and type(value) == "number" then
+		return math.floor(value + 0.5)
+	end
+	return 0
 end
 
 local function memoryStorage()
@@ -1751,7 +2048,22 @@ function Window:AddPage(options)
 		Size = UDim2.new(1, 0, 0, 32),
 		LayoutOrder = page.Index,
 	})
-	padding(page.Button, 0, 0, 0, 18)
+	local map = options.Icon and Icons[options.Icon]
+	if map and not self.PageIcons then
+		self.PageIcons = true
+		for _, other in ipairs(self.Pages) do
+			other.Indent.PaddingLeft = UDim.new(0, 42)
+		end
+	end
+	page.Indent = padding(page.Button, 0, 0, 0, self.PageIcons and 42 or 18)
+	if map then
+		page.Icon = icon(options.Icon, {
+			Color = theme.TextDim,
+			AnchorPoint = Vector2.new(0, 0),
+			Position = UDim2.fromOffset(math.floor(26 - #map[1] / 2) - 42, math.floor((32 - #map) / 2)),
+			Parent = page.Button,
+		})
+	end
 	table.insert(self.Controls, page.Button)
 	page.TabBar = create("Frame", {
 		Name = page.Name,
@@ -1766,11 +2078,17 @@ function Window:AddPage(options)
 	page.Button.MouseEnter:Connect(function()
 		if self.ActivePage ~= page then
 			tween(page.Button, { TextColor3 = theme.TextSecondary }, 0.15)
+			if page.Icon then
+				page.Icon:SetColor(theme.TextSecondary)
+			end
 		end
 	end)
 	page.Button.MouseLeave:Connect(function()
 		if self.ActivePage ~= page then
 			tween(page.Button, { TextColor3 = theme.TextDim }, 0.15)
+			if page.Icon then
+				page.Icon:SetColor(theme.TextDim)
+			end
 		end
 	end)
 	page.Button.MouseButton1Click:Connect(function()
@@ -1855,7 +2173,11 @@ end
 
 function Page:Highlight(active)
 	local theme = self.Window.Theme
-	tween(self.Button, { TextColor3 = active and theme.Text or theme.TextDim }, 0.15)
+	local color = active and theme.Text or theme.TextDim
+	tween(self.Button, { TextColor3 = color }, 0.15)
+	if self.Icon then
+		self.Icon:SetColor(color)
+	end
 end
 
 function Page:CreateTab(name, hidden)
@@ -3420,9 +3742,826 @@ end
 
 function Swatches:Reset() end
 
+function Window:Card(parent, properties)
+	local theme = self.Theme
+	properties.BackgroundColor3 = properties.BackgroundColor3 or theme.Section
+	properties.Parent = parent
+	local card = create("Frame", properties)
+	corner(card, 4)
+	stroke(card, theme.SectionBorder)
+	return card
+end
+
+function Window:Tile(parent, name, size, position)
+	local tile = create("Frame", {
+		Name = "Tile",
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = position or UDim2.fromScale(0, 0.5),
+		Size = UDim2.fromOffset(size, size),
+		Parent = parent,
+	})
+	corner(tile, 6)
+	local glyph = icon(name, {
+		Color = self.Theme.TextDim,
+		AnchorPoint = Vector2.new(0, 0),
+		Position = centered(name, size),
+		Parent = tile,
+	})
+	self:Paint(function(palette)
+		tile.BackgroundColor3 = palette.Accent:Lerp(palette.Section, 0.86)
+		glyph:SetColor(palette.Accent:Lerp(palette.TextDim, 0.35), 0)
+	end)
+	return tile
+end
+
+function Window:Panel(card, title, glyph, automatic)
+	local container = create("Frame", {
+		Name = "Content",
+		BackgroundTransparency = 1,
+		Size = automatic and UDim2.fromScale(1, 0) or UDim2.fromScale(1, 1),
+		AutomaticSize = automatic and Enum.AutomaticSize.Y or Enum.AutomaticSize.None,
+		Parent = card,
+	})
+	padding(container, 12, 16, 14, 16)
+	list(container, 0)
+	local section = setmetatable({
+		Window = self,
+		Name = title,
+		Path = "Home/" .. title,
+		Holder = card,
+		Container = container,
+		Elements = {},
+		Order = 0,
+	}, Section)
+	local header = section:Row(30)
+	self:Tile(header, glyph, 28)
+	label({
+		Name = "Title",
+		Text = title,
+		FontFace = Fonts.SemiBold,
+		TextSize = 13,
+		TextColor3 = self.Theme.Text,
+		Position = UDim2.fromOffset(40, 0),
+		Size = UDim2.new(1, -40, 1, 0),
+		Parent = header,
+	})
+	return section
+end
+
+function Window:Badge(parent, text, order, dot, glyph)
+	local theme = self.Theme
+	local badge = create("Frame", {
+		Name = "Badge",
+		BackgroundColor3 = theme.Background,
+		BackgroundTransparency = 0.25,
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		LayoutOrder = order,
+		Parent = parent,
+	})
+	corner(badge, 5)
+	stroke(badge, theme.SectionBorder)
+	padding(badge, 0, 9, 0, 9)
+	list(badge, 6, true)
+	if dot then
+		local mark = create("Frame", {
+			Name = "Dot",
+			BackgroundColor3 = dot,
+			Size = UDim2.fromOffset(6, 6),
+			LayoutOrder = 1,
+			Parent = badge,
+		})
+		corner(mark, 3)
+	elseif glyph then
+		icon(glyph, { Color = theme.TextDim, LayoutOrder = 1, Parent = badge })
+	end
+	return label({
+		Name = "Text",
+		Text = text,
+		TextColor3 = theme.TextSecondary,
+		AutomaticSize = Enum.AutomaticSize.X,
+		Size = UDim2.fromOffset(0, 22),
+		LayoutOrder = 2,
+		Parent = badge,
+	})
+end
+
+function Window:Stat(parent, glyph, caption, order)
+	local theme = self.Theme
+	local card = self:Card(parent, {
+		Name = caption,
+		Size = UDim2.new(0.25, -9, 1, 0),
+		LayoutOrder = order,
+	})
+	self:Tile(card, glyph, 34, UDim2.new(0, 14, 0.5, 0))
+	local value = label({
+		Name = "Value",
+		Text = "-",
+		FontFace = Fonts.SemiBold,
+		TextSize = 16,
+		TextColor3 = theme.Text,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Position = UDim2.new(0, 60, 0.5, -17),
+		Size = UDim2.new(1, -68, 0, 20),
+		Parent = card,
+	})
+	label({
+		Name = "Caption",
+		Text = caption,
+		TextColor3 = theme.TextDim,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Position = UDim2.new(0, 60, 0.5, 3),
+		Size = UDim2.new(1, -68, 0, 14),
+		Parent = card,
+	})
+	return card, value
+end
+
+function Window:CopyText(text, title)
+	if clipboard(text) then
+		self:Notify({ Title = title or "Copied", Text = text, Duration = 3 })
+	else
+		self:Notify({ Title = "Couldn't copy", Text = "Clipboard isn't available here", Duration = 3 })
+	end
+end
+
+function Window:Rejoin()
+	local player = Players.LocalPlayer
+	if not player then
+		return
+	end
+	self:Notify({ Title = "Rejoining", Text = "Teleporting back to this server", Duration = 3 })
+	local success = pcall(function()
+		if game.JobId == "" or #Players:GetPlayers() <= 1 then
+			TeleportService:Teleport(game.PlaceId, player)
+		else
+			TeleportService:TeleportToPlaceInstance(game.PlaceId, game.JobId, player)
+		end
+	end)
+	if not success then
+		self:Notify({ Title = "Rejoin failed", Text = "Teleporting isn't available here", Duration = 3 })
+	end
+end
+
+function Window:ServerHop()
+	local player = Players.LocalPlayer
+	if not player then
+		return
+	end
+	self:Notify({ Title = "Server hop", Text = "Looking for another server", Duration = 3 })
+	task.spawn(function()
+		local target = nil
+		local fetched, body = pcall(function()
+			return game:HttpGet("https://games.roblox.com/v1/games/" .. game.PlaceId .. "/servers/Public?sortOrder=Desc&excludeFullGames=true&limit=100")
+		end)
+		if fetched and type(body) == "string" then
+			local decoded, data = pcall(HttpService.JSONDecode, HttpService, body)
+			if decoded and type(data) == "table" and type(data.data) == "table" then
+				local servers = {}
+				for _, server in ipairs(data.data) do
+					if type(server) == "table" then
+						local playing, maximum = tonumber(server.playing), tonumber(server.maxPlayers)
+						if server.id ~= game.JobId and playing and maximum and playing < maximum then
+							table.insert(servers, server.id)
+						end
+					end
+				end
+				if #servers > 0 then
+					target = servers[math.random(#servers)]
+				end
+			end
+		end
+		local success = pcall(function()
+			if target then
+				TeleportService:TeleportToPlaceInstance(game.PlaceId, target, player)
+			else
+				TeleportService:Teleport(game.PlaceId, player)
+			end
+		end)
+		if not success then
+			self:Notify({ Title = "Server hop failed", Text = "Teleporting isn't available here", Duration = 3 })
+		end
+	end)
+end
+
+function Window:AddHomePage(options)
+	options = normalize(options)
+	local theme = self.Theme
+	local player = Players.LocalPlayer
+	local page = self:AddPage({ Name = options.Name or "Home", Icon = options.Icon or "Home" })
+	local tab = page:CreateTab(page.Name, true)
+	page.DefaultTab = tab
+
+	local canvas = tab.Left.Parent
+	list(canvas, 20)
+	local columns = create("Frame", {
+		Name = "Columns",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 2,
+		Visible = false,
+		Parent = canvas,
+	})
+	tab.Left.Parent = columns
+	tab.Right.Parent = columns
+	local function reveal()
+		columns.Visible = true
+	end
+	tab.Left.ChildAdded:Connect(reveal)
+	tab.Right.ChildAdded:Connect(reveal)
+
+	local dashboard = create("Frame", {
+		Name = "Dashboard",
+		BackgroundTransparency = 1,
+		Size = UDim2.fromScale(1, 0),
+		AutomaticSize = Enum.AutomaticSize.Y,
+		LayoutOrder = 1,
+		Parent = canvas,
+	})
+	list(dashboard, 12)
+
+	local hero = self:Card(dashboard, {
+		Name = "Hero",
+		Size = UDim2.new(1, 0, 0, 116),
+		LayoutOrder = 1,
+	})
+	local glow = create("Frame", {
+		Name = "Glow",
+		Size = UDim2.fromScale(1, 1),
+		ZIndex = 0,
+		Parent = hero,
+	})
+	corner(glow, 4)
+	create("UIGradient", {
+		Transparency = NumberSequence.new({
+			NumberSequenceKeypoint.new(0, 0.7),
+			NumberSequenceKeypoint.new(0.55, 0.93),
+			NumberSequenceKeypoint.new(1, 1),
+		}),
+		Parent = glow,
+	})
+	self:Paint(function(palette)
+		glow.BackgroundColor3 = palette.Accent
+	end)
+	local avatar = create("ImageLabel", {
+		Name = "Avatar",
+		BackgroundColor3 = theme.Element,
+		AnchorPoint = Vector2.new(0, 0.5),
+		Position = UDim2.new(0, 22, 0.5, 0),
+		Size = UDim2.fromOffset(72, 72),
+		Image = player and string.format("rbxthumb://type=AvatarHeadShot&id=%d&w=150&h=150", player.UserId) or "",
+		Parent = hero,
+	})
+	create("UICorner", { CornerRadius = UDim.new(0.5, 0), Parent = avatar })
+	stroke(avatar, theme.Outline).Thickness = 2
+	local greet = label({
+		Name = "Greeting",
+		Text = greeting() .. ",",
+		TextColor3 = theme.TextDim,
+		Position = UDim2.fromOffset(112, 22),
+		Size = UDim2.new(1, -300, 0, 14),
+		Parent = hero,
+	})
+	label({
+		Name = "User",
+		Text = options.User or self.User,
+		FontFace = Fonts.SemiBold,
+		TextSize = 22,
+		TextColor3 = theme.Text,
+		TextTruncate = Enum.TextTruncate.AtEnd,
+		Position = UDim2.fromOffset(112, 38),
+		Size = UDim2.new(1, -300, 0, 26),
+		Parent = hero,
+	})
+	local badges = create("Frame", {
+		Name = "Badges",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(112, 72),
+		Size = UDim2.new(1, -300, 0, 22),
+		Parent = hero,
+	})
+	list(badges, 8, true)
+	self:Badge(badges, options.Status or executor() or "Online", 1, theme.Success)
+	if options.Expires then
+		self:Badge(badges, "Expires " .. tostring(options.Expires), 2, nil, "Clock")
+	end
+	label({
+		Name = "SessionLabel",
+		Text = "SESSION",
+		FontFace = Fonts.SemiBold,
+		TextSize = 10,
+		TextColor3 = theme.TextMuted,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -24, 0, 34),
+		Size = UDim2.fromOffset(150, 12),
+		Parent = hero,
+	})
+	local session = label({
+		Name = "Session",
+		Text = stopwatch(os.time() - self.Started),
+		FontFace = Fonts.SemiBold,
+		TextSize = 26,
+		TextColor3 = theme.Text,
+		TextXAlignment = Enum.TextXAlignment.Right,
+		AnchorPoint = Vector2.new(1, 0),
+		Position = UDim2.new(1, -24, 0, 50),
+		Size = UDim2.fromOffset(150, 30),
+		Parent = hero,
+	})
+
+	local stats = create("Frame", {
+		Name = "Stats",
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 72),
+		LayoutOrder = 2,
+		Parent = dashboard,
+	})
+	list(stats, 12, true)
+	local playersCard, playersValue = self:Stat(stats, "Users", "Players", 1)
+	local _, pingValue = self:Stat(stats, "Wifi", "Latency", 2)
+	local _, fpsValue = self:Stat(stats, "Pulse", "Framerate", 3)
+	local _, regionValue = self:Stat(stats, "Globe", "Region", 4)
+	local track = create("Frame", {
+		Name = "Fill",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.new(0, 6, 1, -1),
+		Size = UDim2.new(1, -12, 0, 2),
+		Parent = playersCard,
+	})
+	local fill = create("Frame", {
+		Name = "Bar",
+		Size = UDim2.fromScale(0, 1),
+		Parent = track,
+	})
+	corner(fill, 1)
+	self:Paint(function(palette)
+		fill.BackgroundColor3 = palette.Accent
+	end)
+
+	local overview = create("Frame", {
+		Name = "Overview",
+		BackgroundTransparency = 1,
+		Size = UDim2.new(1, 0, 0, 212),
+		LayoutOrder = 3,
+		Parent = dashboard,
+	})
+	list(overview, 12, true)
+	local serverCard = self:Card(overview, {
+		Name = "Server",
+		Size = UDim2.new(0.56, -6, 1, 0),
+		LayoutOrder = 1,
+	})
+	local side = create("Frame", {
+		Name = "Side",
+		BackgroundTransparency = 1,
+		Size = UDim2.new(0.44, -6, 1, 0),
+		LayoutOrder = 2,
+		Parent = overview,
+	})
+	list(side, 12)
+
+	local server = self:Panel(serverCard, "Server", "Server")
+	server:Row(6)
+	local function detail(name, value, last)
+		local row = server:Row(33)
+		label({
+			Name = "Label",
+			Text = name,
+			TextColor3 = theme.TextDim,
+			Size = UDim2.new(0, 80, 1, 0),
+			Parent = row,
+		})
+		local text = label({
+			Name = "Value",
+			Text = value,
+			FontFace = Fonts.Medium,
+			TextColor3 = theme.Text,
+			TextXAlignment = Enum.TextXAlignment.Right,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			AnchorPoint = Vector2.new(1, 0),
+			Position = UDim2.fromScale(1, 0),
+			Size = UDim2.new(1, -90, 1, 0),
+			Parent = row,
+		})
+		if not last then
+			create("Frame", {
+				Name = "Divider",
+				BackgroundColor3 = theme.Divider,
+				AnchorPoint = Vector2.new(0, 1),
+				Position = UDim2.fromScale(0, 1),
+				Size = UDim2.new(1, 0, 0, 1),
+				Parent = row,
+			})
+		end
+		return text
+	end
+	local jobId = game.JobId
+	local placeName = detail("Game", "Loading...")
+	detail("Server", jobId == "" and "Studio" or (#jobId > 11 and string.sub(jobId, 1, 8) .. "..." or jobId))
+	detail("Joined at", os.date("%H:%M", os.time() - math.floor(time())), true)
+	local actions = create("Frame", {
+		Name = "Actions",
+		BackgroundTransparency = 1,
+		AnchorPoint = Vector2.new(0, 1),
+		Position = UDim2.fromScale(0, 1),
+		Size = UDim2.new(1, 0, 0, 34),
+		Parent = server:Row(50),
+	})
+	list(actions, 8, true)
+	local buttons = {
+		{
+			Name = "Rejoin",
+			Icon = "Refresh",
+			Callback = function()
+				self:Rejoin()
+			end,
+		},
+		{
+			Name = "Hop",
+			Icon = "Shuffle",
+			Callback = function()
+				self:ServerHop()
+			end,
+		},
+		{
+			Name = "Copy",
+			Icon = "Copy",
+			Callback = function()
+				if game.JobId == "" then
+					self:Notify({ Title = "Nothing to copy", Text = "Studio servers have no id", Duration = 3 })
+				else
+					self:CopyText(game.JobId, "Server id copied")
+				end
+			end,
+		},
+	}
+	for index, config in ipairs(buttons) do
+		local button = server:BuildButton(config, actions)
+		button.Instance.Size = UDim2.new(1 / 3, -16 / 3, 1, 0)
+		button.Instance.LayoutOrder = index
+	end
+
+	local discord = options.Discord
+	if discord then
+		local tint = discord.Color or Color3.fromRGB(88, 101, 242)
+		local invite = tostring(discord.Invite or "")
+		local card = create("Frame", {
+			Name = "Discord",
+			BackgroundColor3 = Color3.new(1, 1, 1),
+			Size = UDim2.new(1, 0, 0.5, -6),
+			LayoutOrder = 1,
+			Parent = side,
+		})
+		corner(card, 4)
+		stroke(card, tint, 0.45)
+		create("UIGradient", {
+			Color = ColorSequence.new(tint:Lerp(theme.Background, 0.7), tint:Lerp(theme.Background, 0.9)),
+			Rotation = 20,
+			Parent = card,
+		})
+		local logoBox = create("Frame", {
+			Name = "Logo",
+			BackgroundColor3 = tint,
+			AnchorPoint = Vector2.new(0, 0.5),
+			Position = UDim2.new(0, 16, 0.5, 0),
+			Size = UDim2.fromOffset(52, 52),
+			Parent = card,
+		})
+		corner(logoBox, 10)
+		if discord.Image then
+			local image = create("ImageLabel", {
+				Name = "Image",
+				BackgroundTransparency = 1,
+				Image = discord.Image,
+				Size = UDim2.fromScale(1, 1),
+				Parent = logoBox,
+			})
+			corner(image, 10)
+		else
+			icon("Chat", {
+				Color = Color3.new(1, 1, 1),
+				AnchorPoint = Vector2.new(0, 0),
+				Position = centered("Chat", 52),
+				Parent = logoBox,
+			})
+		end
+		label({
+			Name = "Label",
+			Text = string.upper(discord.Label or "Discord"),
+			FontFace = Fonts.SemiBold,
+			TextSize = 10,
+			TextColor3 = tint:Lerp(Color3.new(1, 1, 1), 0.35),
+			Position = UDim2.fromOffset(82, 28),
+			Size = UDim2.new(1, -142, 0, 12),
+			Parent = card,
+		})
+		label({
+			Name = "Title",
+			Text = discord.Title or "Join our Discord",
+			FontFace = Fonts.SemiBold,
+			TextSize = 13,
+			TextColor3 = theme.Text,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			Position = UDim2.fromOffset(82, 42),
+			Size = UDim2.new(1, -142, 0, 16),
+			Parent = card,
+		})
+		label({
+			Name = "Invite",
+			Text = invite,
+			TextColor3 = theme.TextDim,
+			TextTruncate = Enum.TextTruncate.AtEnd,
+			Position = UDim2.fromOffset(82, 59),
+			Size = UDim2.new(1, -142, 0, 14),
+			Parent = card,
+		})
+		local join = clickable(card, {
+			Name = "Join",
+			BackgroundTransparency = 0,
+			BackgroundColor3 = tint,
+			AnchorPoint = Vector2.new(1, 0.5),
+			Position = UDim2.new(1, -16, 0.5, 0),
+			Size = UDim2.fromOffset(34, 34),
+		})
+		corner(join, 17)
+		icon("ArrowUpRight", {
+			Color = Color3.new(1, 1, 1),
+			AnchorPoint = Vector2.new(0, 0),
+			Position = centered("ArrowUpRight", 34),
+			Parent = join,
+		})
+		join.MouseEnter:Connect(function()
+			tween(join, { BackgroundColor3 = tint:Lerp(Color3.new(1, 1, 1), 0.15) }, 0.15)
+		end)
+		join.MouseLeave:Connect(function()
+			tween(join, { BackgroundColor3 = tint }, 0.15)
+		end)
+		join.MouseButton1Click:Connect(function()
+			if invite ~= "" then
+				local link = string.find(invite, "^https?://") and invite or ("https://" .. invite)
+				self:CopyText(link, "Invite copied")
+			end
+			if discord.Callback then
+				task.spawn(discord.Callback, invite)
+			end
+		end)
+	end
+
+	local friendsCard = self:Card(side, {
+		Name = "Friends",
+		Size = discord and UDim2.new(1, 0, 0.5, -6) or UDim2.fromScale(1, 1),
+		LayoutOrder = 2,
+	})
+	label({
+		Name = "Title",
+		Text = "FRIENDS",
+		FontFace = Fonts.SemiBold,
+		TextSize = 10,
+		TextColor3 = theme.TextMuted,
+		Position = UDim2.fromOffset(16, 14),
+		Size = UDim2.new(1, -32, 0, 12),
+		Parent = friendsCard,
+	})
+	local counts = create("Frame", {
+		Name = "Counts",
+		BackgroundTransparency = 1,
+		Position = UDim2.fromOffset(0, 26),
+		Size = UDim2.new(1, 0, 1, -26),
+		Parent = friendsCard,
+	})
+	local function tally(index, caption)
+		local column = create("Frame", {
+			Name = caption,
+			BackgroundTransparency = 1,
+			Position = UDim2.fromScale((index - 1) / 3, 0),
+			Size = UDim2.fromScale(1 / 3, 1),
+			Parent = counts,
+		})
+		if index > 1 then
+			create("Frame", {
+				Name = "Divider",
+				BackgroundColor3 = theme.Divider,
+				AnchorPoint = Vector2.new(0, 0.5),
+				Position = UDim2.fromScale(0, 0.5),
+				Size = UDim2.fromOffset(1, 30),
+				Parent = column,
+			})
+		end
+		label({
+			Name = "Caption",
+			Text = caption,
+			TextColor3 = theme.TextDim,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0.5, 11),
+			Size = UDim2.new(1, -8, 0, 14),
+			Parent = column,
+		})
+		return label({
+			Name = "Value",
+			Text = "-",
+			FontFace = Fonts.SemiBold,
+			TextSize = 18,
+			TextColor3 = theme.Text,
+			TextXAlignment = Enum.TextXAlignment.Center,
+			AnchorPoint = Vector2.new(0.5, 0.5),
+			Position = UDim2.new(0.5, 0, 0.5, -8),
+			Size = UDim2.new(1, -8, 0, 20),
+			Parent = column,
+		})
+	end
+	local inServer = tally(1, "In server")
+	local online = tally(2, "Online")
+	local total = tally(3, "Total")
+	self:Paint(function(palette)
+		inServer.TextColor3 = palette.Accent
+	end)
+
+	local entries = options.Changelog
+	if type(entries) == "table" and #entries > 0 then
+		local logCard = self:Card(dashboard, {
+			Name = "Changelog",
+			Size = UDim2.fromScale(1, 0),
+			AutomaticSize = Enum.AutomaticSize.Y,
+			LayoutOrder = 4,
+		})
+		local log = self:Panel(logCard, "Changelog", "Scroll", true)
+		for index, entry in ipairs(entries) do
+			log:Row(index == 1 and 6 or 12)
+			local head = log:Row(22)
+			list(head, 10, true)
+			local pill = create("Frame", {
+				Name = "Version",
+				AutomaticSize = Enum.AutomaticSize.X,
+				Size = UDim2.fromOffset(0, 18),
+				LayoutOrder = 1,
+				Parent = head,
+			})
+			corner(pill, 4)
+			padding(pill, 0, 7, 0, 7)
+			local version = label({
+				Name = "Text",
+				Text = tostring(entry.Version or ""),
+				FontFace = Fonts.SemiBold,
+				TextSize = 10,
+				AutomaticSize = Enum.AutomaticSize.X,
+				Size = UDim2.fromOffset(0, 18),
+				Parent = pill,
+			})
+			self:Paint(function(palette)
+				pill.BackgroundColor3 = palette.Accent:Lerp(palette.Section, 0.82)
+				version.TextColor3 = palette.Accent
+			end)
+			if entry.Date then
+				label({
+					Name = "Date",
+					Text = tostring(entry.Date),
+					TextColor3 = theme.TextDim,
+					AutomaticSize = Enum.AutomaticSize.X,
+					Size = UDim2.fromOffset(0, 18),
+					LayoutOrder = 2,
+					Parent = head,
+				})
+			end
+			local changes = entry.Changes
+			if type(changes) == "string" then
+				changes = { changes }
+			end
+			for _, change in ipairs(changes or {}) do
+				local row = log:Row(0)
+				row.AutomaticSize = Enum.AutomaticSize.Y
+				padding(row, 3, 0, 3, 0)
+				local dot = create("Frame", {
+					Name = "Dot",
+					BackgroundColor3 = theme.TextMuted,
+					Position = UDim2.fromOffset(3, 5),
+					Size = UDim2.fromOffset(4, 4),
+					Parent = row,
+				})
+				corner(dot, 2)
+				label({
+					Name = "Text",
+					Text = tostring(change),
+					TextColor3 = theme.TextSecondary,
+					TextWrapped = true,
+					TextYAlignment = Enum.TextYAlignment.Top,
+					AutomaticSize = Enum.AutomaticSize.Y,
+					Position = UDim2.fromOffset(15, 0),
+					Size = UDim2.new(1, -15, 0, 14),
+					Parent = row,
+				})
+			end
+		end
+	end
+
+	local function refreshPlayers()
+		local count, maximum = #Players:GetPlayers(), Players.MaxPlayers
+		playersValue.Text = count .. " / " .. maximum
+		tween(fill, { Size = UDim2.fromScale(maximum > 0 and math.clamp(count / maximum, 0, 1) or 0, 1) }, 0.35)
+	end
+	local friends = {}
+	local function refreshFriends()
+		local amount = 0
+		for _ in pairs(friends) do
+			amount = amount + 1
+		end
+		inServer.Text = tostring(amount)
+	end
+	local function checkFriend(other)
+		if not player or other == player then
+			return
+		end
+		task.spawn(function()
+			local success, isFriend = pcall(player.IsFriendsWith, player, other.UserId)
+			if success and isFriend and other.Parent == Players and not self.Unloaded then
+				friends[other.UserId] = true
+				refreshFriends()
+			end
+		end)
+	end
+	refreshPlayers()
+	self:Connect(Players.PlayerAdded, function(other)
+		refreshPlayers()
+		checkFriend(other)
+	end)
+	self:Connect(Players.PlayerRemoving, function(other)
+		friends[other.UserId] = nil
+		task.defer(function()
+			if not self.Unloaded then
+				refreshPlayers()
+				if player then
+					refreshFriends()
+				end
+			end
+		end)
+	end)
+	if player then
+		refreshFriends()
+		for _, other in ipairs(Players:GetPlayers()) do
+			checkFriend(other)
+		end
+		task.spawn(function()
+			while not self.Unloaded do
+				local success, friendsOnline = pcall(player.GetFriendsOnline, player, 200)
+				if success and type(friendsOnline) == "table" then
+					online.Text = tostring(#friendsOnline)
+				end
+				task.wait(60)
+			end
+		end)
+		task.spawn(function()
+			local success, amount = pcall(function()
+				local pages = Players:GetFriendsAsync(player.UserId)
+				local found = 0
+				while true do
+					found = found + #pages:GetCurrentPage()
+					if pages.IsFinished then
+						return found
+					end
+					pages:AdvanceToNextPageAsync()
+				end
+			end)
+			if success and not self.Unloaded then
+				total.Text = tostring(amount)
+			end
+		end)
+		task.spawn(function()
+			local success, code = pcall(LocalizationService.GetCountryRegionForPlayerAsync, LocalizationService, player)
+			if success and type(code) == "string" and code ~= "" and not self.Unloaded then
+				regionValue.Text = string.upper(code)
+			end
+		end)
+	end
+	task.spawn(function()
+		local success, info = pcall(MarketplaceService.GetProductInfo, MarketplaceService, game.PlaceId)
+		if not self.Unloaded then
+			placeName.Text = success and type(info) == "table" and info.Name or "Unknown"
+		end
+	end)
+
+	local frames, elapsed = 0, 0
+	pingValue.Text = latency(player) .. " ms"
+	self:Connect(RunService.Heartbeat, function(delta)
+		frames = frames + 1
+		elapsed = elapsed + delta
+		if elapsed < 0.5 then
+			return
+		end
+		fpsValue.Text = math.floor(frames / elapsed + 0.5) .. " fps"
+		pingValue.Text = latency(player) .. " ms"
+		session.Text = stopwatch(os.time() - self.Started)
+		greet.Text = greeting() .. ","
+		frames, elapsed = 0, 0
+	end)
+	return page
+end
+
 function Window:AddConfigPage(options)
 	options = normalize(options)
-	local page = self:AddPage({ Name = options.Name or "Configs" })
+	local page = self:AddPage({ Name = options.Name or "Configs", Icon = options.Icon })
 	local configs = page:AddSection({ Name = "Configs" })
 	local manage = page:AddSection({ Name = "Manage", Side = "Right" })
 	local configList, nameBox, loadButton, deleteButton
@@ -3502,7 +4641,7 @@ end
 
 function Window:AddSettingsPage(options)
 	options = normalize(options)
-	local page = self:AddPage({ Name = options.Name or "Settings" })
+	local page = self:AddPage({ Name = options.Name or "Settings", Icon = options.Icon })
 	local interface = page:AddSection({ Name = "Interface" })
 	interface:AddKeybind({
 		Name = "Menu key",
@@ -3616,6 +4755,7 @@ function W3:CreateWindow(options)
 		Controls = {},
 		DragRegions = {},
 		Scale = 1,
+		Started = os.time(),
 		Opened = true,
 		NotificationsEnabled = true,
 	}, Window)
